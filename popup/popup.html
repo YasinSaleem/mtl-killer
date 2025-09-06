@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MTL Killer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MTL Killer</h1>
+      <div class="subtitle">Translation Assistant</div>
+    </div>
+    
+    <!-- Main translate button - always visible -->
+    <button id="translateBtn" class="btn-primary">
+      <span class="btn-text">Translate Page</span>
+      <div class="loading-spinner" style="display: none;"></div>
+    </button>
+    
+    <!-- Settings toggle button -->
+    <button id="settingsToggle" class="settings-toggle">
+      <span id="settingsToggleText">⚙️ Settings</span>
+    </button>
+    
+    <!-- Settings sections - hidden by default if all values are saved -->
+    <div id="settingsContainer">
+      <div class="section" id="apiKeySection">
+        <div class="input-group">
+          <label for="apiKey">Gemini API Key</label>
+          <div class="input-wrapper">
+            <input type="password" id="apiKey" placeholder="Enter your API key">
+            <div class="status-indicator" id="apiKeyStatus"></div>
+          </div>
+        </div>
+        <button id="saveKey" class="btn-secondary">
+          <span class="btn-text">Save Key</span>
+          <div class="success-checkmark" style="display: none;">✓</div>
+        </button>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="section" id="modeSection">
+        <div class="toggle-section">
+          <div class="mode-header">
+            <label for="translationMode">Mode</label>
+            <div class="timer-display">
+              <span class="timer-label">Last:</span>
+              <span class="timer-value" id="timerValue">--</span>
+            </div>
+          </div>
+          <div class="toggle-container">
+            <div class="toggle-wrapper">
+              <input type="checkbox" id="translationMode" class="toggle-input">
+              <label for="translationMode" class="toggle-label">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="toggle-text">
+              <span class="mode-text" id="modeText">Speed Mode</span>
+              <span class="mode-description" id="modeDescription">Fast direct translation</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chunk-setting">
+          <label for="chunkSize">Chunk Size</label>
+          <div class="chunk-container">
+            <select id="chunkSize" class="chunk-select">
+              <option value="1000">Small - Fastest</option>
+              <option value="2000" selected>Medium - Balanced</option>
+              <option value="4000">Large - Fewer calls</option>
+            </select>
+            <span class="chunk-info">📊</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="section" id="languageSection">
+        <div class="language-row">
+          <div class="language-group">
+            <div class="input-group">
+              <label for="sourceLang">From</label>
+              <div class="input-wrapper">
+                <input type="text" id="sourceLang" placeholder="Chinese">
+                <div class="status-indicator" id="sourceLangStatus"></div>
+              </div>
+            </div>
+          </div>
+          <div class="language-group">
+            <div class="input-group">
+              <label for="targetLang">To</label>
+              <div class="input-wrapper">
+                <input type="text" id="targetLang" placeholder="English">
+                <div class="status-indicator" id="targetLangStatus"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="saveLangs" class="btn-secondary">
+          <span class="btn-text">Save Languages</span>
+          <div class="success-checkmark" style="display: none;">✓</div>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
